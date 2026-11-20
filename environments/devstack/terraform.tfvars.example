@@ -1,0 +1,10 @@
+name_prefix           = "devstack-webapp"
+external_network_name = "public"
+subnet_cidr           = "10.240.10.0/24"
+image_name            = "ubuntu-24.04-server-cloudimg-amd64"
+flavor_name           = "m1.small"
+allowed_web_cidrs     = ["0.0.0.0/0"]
+enable_ssh            = false
+allowed_ssh_cidrs     = []
+data_volume_size_gb   = 10
+app_title             = "OpenStack DevStack Web App"

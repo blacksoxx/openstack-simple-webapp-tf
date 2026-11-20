@@ -1,0 +1,39 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+
+write_files:
+  - path: /var/www/html/index.html
+    permissions: "0644"
+    content: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>${app_title}</title>
+        <style>
+          body { font-family: system-ui, sans-serif; margin: 4rem auto; max-width: 640px; padding: 0 1rem; color: #111827; }
+          .panel { border: 1px solid #d1d5db; border-radius: 8px; padding: 1.5rem; background: #f9fafb; }
+          code { background: #e5e7eb; padding: 0.15rem 0.35rem; border-radius: 4px; }
+        </style>
+      </head>
+      <body>
+        <div class="panel">
+          <h1>${app_title}</h1>
+          <p>Deployed on OpenStack via modular Terraform.</p>
+          <p>Instance: <code>${instance_name}</code></p>
+        </div>
+      </body>
+      </html>
+
+runcmd:
+  - |
+    if [ -b /dev/vdb ]; then
+      blkid /dev/vdb || mkfs.ext4 -F /dev/vdb
+      mkdir -p /mnt/app-data
+      grep -q "/dev/vdb" /etc/fstab || echo "/dev/vdb /mnt/app-data ext4 defaults,nofail 0 2" >> /etc/fstab
+      mount -a
+    fi
+  - systemctl enable --now nginx
