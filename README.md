@@ -173,4 +173,4 @@ To destroy all provisioned resources cleanly without leaving orphaned Floating I
 ```bash
 cd environments/devstack
 terraform destroy
-```%
+```
