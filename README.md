@@ -2,6 +2,12 @@
 
 Modular Terraform configuration targeting OpenStack (including DevStack) using `terraform-provider-openstack` `~> 3.4.0`.
 
+## Architecture
+
+# Architecture
+
+![Architecture Diagram](architecture.jpg)
+
 ## Repository Layout
 
 - `modules/network`: Provisions the private Neutron network, IPv4 subnet, router, and external gateway interface.
